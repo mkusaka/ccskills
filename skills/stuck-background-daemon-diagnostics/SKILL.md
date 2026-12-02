@@ -3,7 +3,7 @@ name: "stuck-background-daemon-diagnostics"
 description: "The background-daemon troubleshooting section of the /stuck skill"
 metadata:
   originalName: "Skill: /stuck (background-daemon diagnostics)"
-  ccVersion: "2.1.235"
+  ccVersion: "2.1.333"
   sourceUrl: "https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/skill-stuck-background-daemon-diagnostics.md"
   source:
     owner: "Piebald-AI"
@@ -11,6 +11,7 @@ metadata:
     ref: "main"
     path: "system-prompts/skill-stuck-background-daemon-diagnostics.md"
   variables:
+    - "FORMAT_CODE_BLOCK_FN"
     - "DAEMON_LOCK_CONTENT"
     - "DAEMON_STATUS_CONTENT"
     - "DAEMON_LOG_PATH"
@@ -24,14 +25,10 @@ metadata:
 The background daemon manages `& <prompt>` jobs and `claude agents`. If the issue involves background sessions, look here.
 
 ### daemon.lock
-```json
-${DAEMON_LOCK_CONTENT??"(missing)"}
-```
+${FORMAT_CODE_BLOCK_FN(DAEMON_LOCK_CONTENT??"(missing)","json")}
 
 ### daemon.status.json
-```json
-${DAEMON_STATUS_CONTENT??"(missing)"}
-```
+${FORMAT_CODE_BLOCK_FN(DAEMON_STATUS_CONTENT??"(missing)","json")}
 
 ### Daemon log (`${DAEMON_LOG_PATH}`)
 ${DAEMON_LOG_SNIPPET}
