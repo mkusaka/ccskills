@@ -3,7 +3,7 @@ name: "doctor-usage-flagged-check"
 description: "Adds a /doctor check that reports, row by row with their shares, the issues /usage measured over the last 7 days of local sessions, treating row text as untrusted data, turning rows with a fix into proposed edits (skipping ones an earlier check already covers and leaving files outside the project and ~/.claude to the user), and presenting rows without a fix as advice for the user to run"
 metadata:
   originalName: "Skill: /doctor /usage flagged check"
-  ccVersion: "2.1.333"
+  ccVersion: "2.1.336"
   sourceUrl: "https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/skill-doctor-usage-flagged-check.md"
   source:
     owner: "Piebald-AI"
