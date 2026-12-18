@@ -3,15 +3,13 @@ name: "code-review-conventions-dimension"
 description: "Code-review dimension: flag diff lines that break a rule stated in an applicable CLAUDE.md (user, repo-root, or ancestor-directory), quoting the exact rule and offending line, and emit nothing when no CLAUDE.md governs the change"
 metadata:
   originalName: "Skill: Code Review (conventions dimension)"
-  ccVersion: "2.1.329"
+  ccVersion: "2.1.350"
   sourceUrl: "https://github.com/Piebald-AI/claude-code-system-prompts/blob/main/system-prompts/skill-code-review-conventions-dimension.md"
   source:
     owner: "Piebald-AI"
     repo: "claude-code-system-prompts"
     ref: "main"
     path: "system-prompts/skill-code-review-conventions-dimension.md"
-  variables:
-    - "CONVENTIONS_VIOLATION_EVIDENCE_NOTE"
 ---
 
 ### Conventions (CLAUDE.md)
@@ -25,4 +23,7 @@ governs too, but take it only from your context, where the session puts it if it
 exists: if it isn't shown there, skip it, and never search for it, list it or
 read it. Then check the diff for clear violations of the rules these files state.
 
-${CONVENTIONS_VIOLATION_EVIDENCE_NOTE}
+Only flag a violation when you can quote the exact rule and the exact line
+that breaks it — no style preferences, no vague "spirit of the doc"
+inferences. In the finding, name the CLAUDE.md path and quote the rule so the
+report can cite it. If no CLAUDE.md applies, return nothing for this angle.
