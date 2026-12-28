@@ -13,6 +13,7 @@
     "claude-api-preferred-local-authentication-instructions",
     "claude-api-sign-in-errors-guidance",
     "claude-api-sign-in-guidance",
+    "claude-api-sign-in-with-antclisetup",
     "claude-approvals-classifier-evaluation-guidance",
     "claude-code-configuration-guide",
     "claude-guide-unavailable-reference-fallback",
